@@ -1,0 +1,698 @@
+:root {
+    /* 子供向け親しみやすいカラーパレット */
+    --kids-color-background-page: #F0F8FF;
+    --kids-color-background-neutral: #FFFFFF;
+    --kids-color-background-neutral-hovered: #F5F9FF;
+    --kids-color-background-primary: #4A90E2;
+    --kids-color-background-primary-hovered: #357ABD;
+    --kids-color-background-danger: #FF6B6B;
+    --kids-color-background-danger-hovered: #FF5252;
+    --kids-color-background-warning: #FFB74D;
+    --kids-color-background-success: #66BB6A;
+    --kids-color-background-fun: #BA68C8;
+    --kids-color-background-orange: #FF9800;
+    
+    /* テキストカラー */
+    --kids-color-text-primary: #2C3E50;
+    --kids-color-text-secondary: #607D8B;
+    --kids-color-text-disabled: #B0BEC5;
+    --kids-color-text-inverse: #FFFFFF;
+    --kids-color-text-fun: #8E24AA;
+    
+    /* ボーダーカラー */
+    --kids-color-border: #E3F2FD;
+    --kids-color-border-focus: #42A5F5;
+    
+    /* スペーシング（子供向けに少し大きめ） */
+    --kids-space-025: 3px;
+    --kids-space-050: 6px;
+    --kids-space-075: 9px;
+    --kids-space-100: 12px;
+    --kids-space-150: 18px;
+    --kids-space-200: 24px;
+    --kids-space-300: 36px;
+    --kids-space-400: 48px;
+    --kids-space-500: 60px;
+    
+    /* ボーダー半径（丸みを強調） */
+    --kids-radius-050: 4px;
+    --kids-radius-100: 8px;
+    --kids-radius-200: 16px;
+    --kids-radius-300: 24px;
+    --kids-radius-400: 32px;
+    
+    /* タイポグラフィ（読みやすいフォント） */
+    --kids-font-family: 'Comic Sans MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans', cursive, sans-serif;
+    --kids-font-weight-regular: 400;
+    --kids-font-weight-medium: 600;
+    --kids-font-weight-bold: 700;
+    
+    /* 柔らかいシャドウ */
+    --kids-shadow-soft: 0 2px 8px rgba(76, 175, 80, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+    --kids-shadow-fun: 0 4px 12px rgba(186, 104, 200, 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
+    --kids-shadow-button: 0 3px 6px rgba(74, 144, 226, 0.3), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--kids-font-family);
+    background: linear-gradient(135deg, var(--kids-color-background-page) 0%, #E8F5E8 100%);
+    color: var(--kids-color-text-primary);
+    line-height: 1.6;
+    font-size: 17px; /* 120%大きく: 14px * 1.2 ≈ 17px */
+    font-weight: var(--kids-font-weight-regular);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--kids-space-300);
+}
+
+h1 {
+    text-align: center;
+    color: var(--kids-color-text-fun);
+    margin-bottom: var(--kids-space-400);
+    font-size: 36px; /* 120%大きく: 30px * 1.2 = 36px */
+    font-weight: var(--kids-font-weight-bold);
+    letter-spacing: 0.02em;
+    text-shadow: 2px 2px 4px rgba(142, 36, 170, 0.2);
+    background: linear-gradient(45deg, var(--kids-color-background-primary), var(--kids-color-background-fun));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.version-switcher {
+    text-align: center;
+    margin-bottom: var(--kids-space-400);
+}
+
+.version-link {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--kids-space-150) var(--kids-space-300);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #F8F9FA 100%);
+    color: var(--kids-color-background-primary);
+    text-decoration: none;
+    border: 2px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-300);
+    font-weight: var(--kids-font-weight-medium);
+    font-size: 18px; /* 120%大きく */
+    transition: all 0.3s ease;
+    box-shadow: var(--kids-shadow-button);
+    cursor: pointer;
+    transform: perspective(1px);
+}
+
+.version-link:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, var(--kids-color-background-fun) 100%);
+    color: var(--kids-color-text-inverse);
+    text-decoration: none;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--kids-shadow-fun);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kids-space-200);
+    margin-bottom: var(--kids-space-400);
+    padding: var(--kids-space-300);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #FFF8E1 100%);
+    border: 3px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-300);
+    box-shadow: var(--kids-shadow-soft);
+    flex-wrap: wrap;
+}
+
+/* 子供向け楽しいボタンスタイル */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--kids-space-150) var(--kids-space-300);
+    border: 2px solid var(--kids-color-background-primary);
+    border-radius: var(--kids-radius-300);
+    cursor: pointer;
+    font-size: 18px; /* 120%大きく */
+    font-weight: var(--kids-font-weight-bold);
+    font-family: var(--kids-font-family);
+    transition: all 0.3s ease;
+    box-shadow: var(--kids-shadow-button);
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, #5C6BC0 100%);
+    color: var(--kids-color-text-inverse);
+    min-height: 48px; /* 大きく見やすく */
+    transform: perspective(1px);
+}
+
+button:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-primary-hovered) 0%, var(--kids-color-background-fun) 100%);
+    box-shadow: var(--kids-shadow-fun);
+    transform: translateY(-3px) scale(1.05);
+    border-color: var(--kids-color-background-fun);
+}
+
+button:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: var(--kids-shadow-soft);
+}
+
+button:disabled {
+    background: var(--kids-color-background-neutral-hovered);
+    color: var(--kids-color-text-disabled);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Secondary Button */
+button.secondary {
+    background-color: var(--ads-color-background-neutral);
+    color: var(--ads-color-text-primary);
+    border-color: var(--ads-color-border);
+}
+
+button.secondary:hover {
+    background-color: var(--ads-color-background-neutral-hovered);
+    border-color: var(--ads-color-border-focus);
+}
+
+/* Danger Button */
+button.danger {
+    background-color: var(--ads-color-background-danger);
+    color: var(--ads-color-text-inverse);
+}
+
+button.danger:hover {
+    background-color: var(--ads-color-background-danger-hovered);
+}
+
+#reset {
+    background: linear-gradient(135deg, var(--kids-color-background-danger) 0%, #E57373 100%);
+    border-color: var(--kids-color-background-danger);
+}
+
+#reset:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-danger-hovered) 0%, #F44336 100%);
+    transform: translateY(-3px) scale(1.05) rotate(-1deg);
+}
+
+#toggle-params {
+    background: linear-gradient(135deg, var(--kids-color-background-fun) 0%, #CE93D8 100%);
+    color: var(--kids-color-text-inverse);
+    border-color: var(--kids-color-background-fun);
+}
+
+#toggle-params:hover {
+    background: linear-gradient(135deg, #9C27B0 0%, var(--kids-color-background-fun) 100%);
+    transform: translateY(-3px) scale(1.05) rotate(1deg);
+}
+
+#add-ohajiki {
+    background: linear-gradient(135deg, var(--kids-color-background-success) 0%, #81C784 100%);
+    border-color: var(--kids-color-background-success);
+}
+
+#add-ohajiki:hover {
+    background: linear-gradient(135deg, #4CAF50 0%, var(--kids-color-background-success) 100%);
+    transform: translateY(-3px) scale(1.05) rotate(-1deg);
+}
+
+#clear-all {
+    background: linear-gradient(135deg, var(--kids-color-background-warning) 0%, #FFB74D 100%);
+    color: var(--kids-color-text-primary);
+    border-color: var(--kids-color-background-warning);
+}
+
+#clear-all:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-orange) 0%, #FFA726 100%);
+    transform: translateY(-3px) scale(1.05) rotate(1deg);
+}
+
+#load-example {
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, #64B5F6 100%);
+    border-color: var(--kids-color-background-primary);
+}
+
+#load-example:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-primary-hovered) 0%, #2196F3 100%);
+    transform: translateY(-3px) scale(1.05) rotate(-1deg);
+}
+
+.example-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--kids-space-200);
+    flex-wrap: wrap;
+}
+
+.example-selector label {
+    color: var(--kids-color-text-primary);
+    font-weight: var(--kids-font-weight-bold);
+    font-size: 18px; /* 120%大きく */
+    margin-bottom: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+select {
+    padding: var(--kids-space-150) var(--kids-space-200);
+    border: 2px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-200);
+    font-size: 18px; /* 120%大きく */
+    font-family: var(--kids-font-family);
+    font-weight: var(--kids-font-weight-medium);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #F8F9FA 100%);
+    color: var(--kids-color-text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--kids-shadow-soft);
+    min-height: 48px;
+    min-width: 240px; /* 大きく */
+}
+
+select:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-neutral-hovered) 0%, #E3F2FD 100%);
+    border-color: var(--kids-color-background-primary);
+    transform: scale(1.02);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--kids-color-background-fun);
+    box-shadow: 0 0 0 3px rgba(186, 104, 200, 0.3);
+    transform: scale(1.02);
+}
+
+optgroup {
+    font-weight: var(--ads-font-weight-medium);
+    color: var(--ads-color-text-secondary);
+}
+
+option {
+    padding: var(--ads-space-050);
+    color: var(--ads-color-text-primary);
+}
+
+.physics-panel {
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #FFF3E0 100%);
+    border: 3px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-300);
+    padding: var(--kids-space-400);
+    margin-bottom: var(--kids-space-400);
+    box-shadow: var(--kids-shadow-fun);
+    transition: all 0.3s ease;
+}
+
+.physics-panel.hidden {
+    display: none;
+}
+
+.physics-panel h3 {
+    color: var(--kids-color-text-fun);
+    font-size: 22px; /* 120%大きく */
+    font-weight: var(--kids-font-weight-bold);
+    margin-bottom: var(--kids-space-300);
+    border-bottom: 2px dashed var(--kids-color-border-focus);
+    padding-bottom: var(--kids-space-150);
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.param-group {
+    margin-bottom: var(--kids-space-400);
+    padding: var(--kids-space-200);
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--kids-radius-200);
+    border: 1px solid var(--kids-color-border);
+}
+
+.param-group:last-child {
+    margin-bottom: 0;
+}
+
+.param-group label {
+    display: block;
+    margin-bottom: var(--kids-space-150);
+    font-weight: var(--kids-font-weight-bold);
+    color: var(--kids-color-text-primary);
+    font-size: 18px; /* 120%大きく */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: var(--kids-space-150) 0;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px; /* 太く */
+    border-radius: var(--kids-radius-100);
+    background: linear-gradient(90deg, var(--kids-color-border-focus) 0%, var(--kids-color-background-fun) 100%);
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+input[type="range"]:hover {
+    background: linear-gradient(90deg, var(--kids-color-background-primary) 0%, var(--kids-color-background-fun) 100%);
+    transform: scaleY(1.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px; /* 大きく */
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, var(--kids-color-background-fun) 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid var(--kids-color-background-neutral);
+    box-shadow: var(--kids-shadow-button);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-fun) 0%, var(--kids-color-background-primary) 100%);
+    transform: scale(1.3) rotate(180deg);
+    box-shadow: var(--kids-shadow-fun);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, var(--kids-color-background-fun) 100%);
+    cursor: pointer;
+    border: 3px solid var(--kids-color-background-neutral);
+    transition: all 0.3s ease;
+    box-shadow: var(--kids-shadow-button);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    background: linear-gradient(135deg, var(--kids-color-background-fun) 0%, var(--kids-color-background-primary) 100%);
+    transform: scale(1.3);
+    box-shadow: var(--kids-shadow-fun);
+}
+
+.game-area {
+    display: flex;
+    gap: var(--ads-space-400);
+    margin-bottom: var(--ads-space-400);
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+#game-canvas {
+    border: 4px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-300);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #F8F9FA 100%);
+    box-shadow: var(--kids-shadow-fun);
+    cursor: crosshair;
+    transition: all 0.3s ease;
+}
+
+#game-canvas:hover {
+    border-color: var(--kids-color-background-fun);
+    transform: scale(1.01);
+}
+
+.weight-selector {
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #E8F5E8 100%);
+    border: 3px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-300);
+    padding: var(--kids-space-400);
+    box-shadow: var(--kids-shadow-soft);
+    min-width: 280px;
+    max-width: 320px;
+}
+
+.weight-selector h4 {
+    margin-bottom: var(--kids-space-300);
+    color: var(--kids-color-text-fun);
+    text-align: center;
+    font-size: 20px; /* 120%大きく */
+    font-weight: var(--kids-font-weight-bold);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.weight-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kids-space-150);
+}
+
+.weight-btn {
+    padding: var(--kids-space-200);
+    border: 2px solid var(--kids-color-border-focus);
+    border-radius: var(--kids-radius-200);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #FFF8E1 100%);
+    cursor: pointer;
+    font-size: 18px; /* 120%大きく */
+    font-weight: var(--kids-font-weight-bold);
+    text-align: center;
+    transition: all 0.3s ease;
+    color: var(--kids-color-text-primary);
+    min-height: 56px; /* 大きく */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: perspective(1px);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.weight-btn:hover:not(.active) {
+    border-color: var(--kids-color-background-fun);
+    background: linear-gradient(135deg, var(--kids-color-background-neutral-hovered) 0%, #F3E5F5 100%);
+    box-shadow: var(--kids-shadow-soft);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.weight-btn.active {
+    background: linear-gradient(135deg, var(--kids-color-background-primary) 0%, var(--kids-color-background-fun) 100%);
+    color: var(--kids-color-text-inverse);
+    border-color: var(--kids-color-background-fun);
+    box-shadow: var(--kids-shadow-fun);
+    transform: translateY(-2px) scale(1.08) rotate(-1deg);
+}
+
+.instructions {
+    background: linear-gradient(135deg, var(--kids-color-background-neutral) 0%, #E1F5FE 100%);
+    border-left: 6px solid var(--kids-color-background-primary);
+    border-radius: 0 var(--kids-radius-300) var(--kids-radius-300) 0;
+    padding: var(--kids-space-400);
+    box-shadow: var(--kids-shadow-soft);
+    margin-top: var(--kids-space-300);
+    border-top: 2px dashed var(--kids-color-border-focus);
+    border-bottom: 2px dashed var(--kids-color-border-focus);
+}
+
+.instructions p {
+    font-size: 20px; /* 120%大きく */
+    font-weight: var(--kids-font-weight-bold);
+    color: var(--kids-color-text-fun);
+    margin-bottom: var(--kids-space-300);
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.instructions ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instructions li {
+    margin-bottom: var(--kids-space-200);
+    padding: var(--kids-space-150);
+    padding-left: var(--kids-space-400);
+    position: relative;
+    color: var(--kids-color-text-primary);
+    line-height: 1.6;
+    font-size: 17px; /* 120%大きく */
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: var(--kids-radius-100);
+    border: 1px solid var(--kids-color-border);
+}
+
+.instructions li:before {
+    content: '🎯';
+    position: absolute;
+    left: var(--kids-space-100);
+    font-size: 20px;
+}
+
+.instructions strong {
+    color: var(--kids-color-background-primary);
+    font-weight: var(--kids-font-weight-bold);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.message-popup {
+    position: fixed;
+    top: var(--ads-space-300);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--ads-color-text-primary);
+    color: var(--ads-color-text-inverse);
+    padding: var(--ads-space-150) var(--ads-space-300);
+    border-radius: var(--ads-radius-100);
+    z-index: 1000;
+    font-weight: var(--ads-font-weight-medium);
+    font-size: 14px;
+    box-shadow: var(--ads-shadow-overlay);
+    animation: slideInFromTop 0.3s ease;
+    max-width: 400px;
+    text-align: center;
+}
+
+@keyframes slideInFromTop {
+    from {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Success Message */
+.message-popup.success {
+    background-color: var(--ads-color-background-success);
+}
+
+/* Error Message */
+.message-popup.error {
+    background-color: var(--ads-color-background-danger);
+}
+
+/* Warning Message */
+.message-popup.warning {
+    background-color: var(--ads-color-background-warning);
+    color: var(--ads-color-text-primary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Color Selection (for game modes with team colors) */
+.color-selection {
+    display: flex;
+    gap: var(--ads-space-100);
+}
+
+.color-btn {
+    padding: var(--ads-space-100) var(--ads-space-200);
+    border: 1px solid var(--ads-color-border);
+    border-radius: var(--ads-radius-100);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: var(--ads-font-weight-medium);
+    transition: all 0.2s ease;
+    background-color: var(--ads-color-background-neutral);
+    color: var(--ads-color-text-primary);
+    box-shadow: var(--ads-shadow-raised);
+}
+
+.color-btn[data-color="red"] {
+    background-color: var(--ads-color-background-danger);
+    color: var(--ads-color-text-inverse);
+}
+
+.color-btn[data-color="blue"] {
+    background-color: var(--ads-color-background-primary);
+    color: var(--ads-color-text-inverse);
+}
+
+.color-btn.active {
+    box-shadow: var(--ads-shadow-overlay);
+    transform: scale(1.02);
+}
+
+.color-btn:hover:not(.active) {
+    background-color: var(--ads-color-background-neutral-hovered);
+    border-color: var(--ads-color-border-focus);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--kids-space-200);
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: var(--kids-space-300);
+    }
+    
+    .game-area {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--kids-space-400);
+    }
+    
+    #game-canvas {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+    
+    .weight-selector {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .example-selector {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--kids-space-200);
+    }
+    
+    select {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    h1 {
+        font-size: 28px; /* モバイルでも大きく */
+    }
+    
+    button {
+        font-size: 16px;
+        min-height: 44px;
+        padding: var(--kids-space-150) var(--kids-space-200);
+    }
+    
+    .instructions li {
+        font-size: 16px;
+    }
+}
+
+/* Focus Management */
+*:focus {
+    outline: 2px solid var(--ads-color-border-focus);
+    outline-offset: 2px;
+}
+
+button:focus,
+input:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: wait;
+}

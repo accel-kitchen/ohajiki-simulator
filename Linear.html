@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おはじきシミュレーター - 1次元バージョン</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>おはじきシミュレーター - 1次元バージョン</h1>
+        
+        <div class="version-switcher">
+            <a href="index.html" class="version-link">2次元版に切り替え</a>
+        </div>
+        
+        <div class="controls">
+            <button id="reset">リセット</button>
+            <button id="toggle-params">物理設定</button>
+            
+            <div class="example-selector">
+                <label for="example-select">例題選択:</label>
+                <select id="example-select">
+                    <option value="">選択してください</option>
+                        <option value="ex1.json">例題1: １つ弾いて自分のものをぴたっととめよう</option>
+                        <option value="ex2.json">例題2: ２つの相手のおはじき</option>
+                        <option value="ex3.json">例題3: 角度についても考えよう</option>
+                </select>
+                <button id="load-example">例題読み込み</button>
+            </div>
+        </div>
+        
+        <div id="physics-panel" class="physics-panel hidden">
+            <h3>物理パラメータ</h3>
+            <div class="param-group">
+                <label for="friction-slider">摩擦 (0.8-0.99): <span id="friction-value">0.93</span></label>
+                <input type="range" id="friction-slider" min="0.8" max="0.99" step="0.01" value="0.93">
+            </div>
+            <div class="param-group">
+                <label for="force-slider">最大力 (100-5000): <span id="force-value">2000</span></label>
+                <input type="range" id="force-slider" min="100" max="5000" step="100" value="2000">
+            </div>
+            <div class="param-group">
+                <label for="restitution-slider">反発係数 (0.1-1.0): <span id="restitution-value">0.8</span></label>
+                <input type="range" id="restitution-slider" min="0.1" max="1.0" step="0.05" value="0.8">
+            </div>
+            <div class="param-group">
+                <label for="sensitivity-slider">ドラッグ感度 (10-100): <span id="sensitivity-value">30</span></label>
+                <input type="range" id="sensitivity-slider" min="10" max="100" step="5" value="30">
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            
+            <div class="weight-selector" id="weight-selector">
+                <h4>重さ選択:</h4>
+                <div class="weight-buttons">
+                    <button class="weight-btn active" data-weight="light">軽</button>
+                    <button class="weight-btn" data-weight="medium">中</button>
+                    <button class="weight-btn" data-weight="heavy">重</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p>1次元おはじきゲーム - 操作方法:</p>
+            <ul>
+                <li><strong>発射:</strong> 発射ライン上でクリックして位置を決定</li>
+                <li><strong>投球:</strong> ドラッグして方向と力を調整</li>
+                <li><strong>重さ:</strong> 軽・中・重からおはじきの重さを選択可能</li>
+                <li><strong>目標:</strong> より中央に近いおはじきを配置して高得点を狙う</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/linear-ohajiki.js"></script>
+    <script src="js/linear-physics.js"></script>
+    <script src="js/linear-game.js"></script>
+    <script src="js/linear-ui.js"></script>
+    <script src="js/linear-main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "title": "例題: 角度についても考えよう",
+  "description": " 角度についても考えよう",
+  "initialOhajikis": [
+    {
+      "x": 500,
+      "y": 250,
+      "color": "blue",
+      "radius": 18,
+      "material": "medium"
+    },
+    {
+      "x": 630,
+      "y": 320,
+      "color": "blue",
+      "radius": 18,
+      "material": "medium"
+    },
+    {
+      "x": 500,
+      "y": 320,
+      "color": "red",
+      "radius": 18,
+      "material": "medium"
+    }
+  ],
+  "gameSettings": {
+    "maxShotsPerTeam": 3,
+    "startingTeam": "red"
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>例題1: カーリングおはじきシミュレータ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>例題1: カーリングおはじきシミュレータ</h1>
+        
+        <div class="example-info">
+            <p><strong>練習問題:</strong> 既におはじきが配置されている状況で、残りの投球を行い得点を競います。</p>
+            <p><strong>ルール:</strong> 各チーム3投ずつ行い、ターゲット中心に最も近いチームが得点を獲得します。</p>
+        </div>
+        
+        <div class="controls">
+            <button id="load-example">例題を読み込み</button>
+            <button id="reset">リセット</button>
+            <button id="toggle-params">物理設定</button>
+            <a href="index.html" class="nav-link">← メインゲームへ</a>
+        </div>
+        
+        <div id="physics-panel" class="physics-panel hidden">
+            <h3>物理パラメータ</h3>
+            <div class="param-group">
+                <label for="friction-slider">摩擦 (0.8-0.99): <span id="friction-value">0.93</span></label>
+                <input type="range" id="friction-slider" min="0.8" max="0.99" step="0.01" value="0.93">
+            </div>
+            <div class="param-group">
+                <label for="force-slider">最大力 (100-5000): <span id="force-value">4000</span></label>
+                <input type="range" id="force-slider" min="100" max="5000" step="100" value="4000">
+            </div>
+            <div class="param-group">
+                <label for="restitution-slider">反発係数 (0.1-1.0): <span id="restitution-value">0.8</span></label>
+                <input type="range" id="restitution-slider" min="0.1" max="1.0" step="0.05" value="0.8">
+            </div>
+            <div class="param-group">
+                <label for="sensitivity-slider">ドラッグ感度 (10-100): <span id="sensitivity-value">50</span></label>
+                <input type="range" id="sensitivity-slider" min="10" max="100" step="5" value="50">
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+        </div>
+        
+        <div class="instructions">
+            <p>操作方法:</p>
+            <ul>
+                <li><strong>例題読み込み:</strong> 「例題を読み込み」ボタンで初期配置を設定</li>
+                <li><strong>発射位置調整:</strong> 発射エリア内でマウスを上下移動で発射位置を調整</li>
+                <li><strong>発射:</strong> 発射エリア内をクリック&ドラッグで力と角度を設定</li>
+                <li><strong>編集モード:</strong> おはじきを右クリックで編集モード（サイズ・材質変更）</li>
+                <li><strong>リセット:</strong> ゲーム状態をリセットして最初からやり直し</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="js/ohajiki.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        // 例題専用の初期化
+        let gameManager;
+        let uiManager;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            gameManager = new GameManager('game-canvas');
+            uiManager = new UIManager(gameManager);
+            
+            // 例題読み込みボタンの設定
+            const loadExampleBtn = document.getElementById('load-example');
+            loadExampleBtn.addEventListener('click', async () => {
+                const result = await gameManager.loadFromJSON('ex1.json');
+                if (result.success) {
+                    alert(`例題を読み込みました！\n${result.data.title}\n${result.data.description}`);
+                } else {
+                    alert('例題の読み込みに失敗しました: ' + result.error);
+                }
+            });
+
+            // リセットボタン
+            document.getElementById('reset').addEventListener('click', () => {
+                gameManager.reset();
+            });
+
+            // 物理パラメータパネルの制御
+            document.getElementById('toggle-params').addEventListener('click', () => {
+                const panel = document.getElementById('physics-panel');
+                panel.classList.toggle('hidden');
+            });
+
+            // 自動で例題を読み込む
+            setTimeout(async () => {
+                await gameManager.loadFromJSON('ex1.json');
+            }, 100);
+        });
+
+        // デバッグ関数
+        function loadExample() {
+            gameManager.loadFromJSON('ex1.json');
+        }
+
+        function enableDebug() {
+            console.log('Debug mode enabled');
+        }
+
+        function disableDebug() {
+            console.log('Debug mode disabled');
+        }
+
+        function getGameInfo() {
+            return {
+                ohajikis: gameManager.getOhajikiCount(),
+                gameState: gameManager.gameState,
+                isMoving: gameManager.isMoving()
+            };
+        }
+    </script>
+</body>
+</html>

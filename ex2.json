@@ -1,0 +1,24 @@
+{
+  "title": "例題: ２つの相手のおはじきをはじこう",
+  "description": " ２つの相手のおはじきをはじこう",
+  "initialOhajikis": [
+    {
+      "x": 550,
+      "y": 300,
+      "color": "blue",
+      "radius": 18,
+      "material": "medium"
+    },
+    {
+      "x": 500,
+      "y": 300,
+      "color": "blue",
+      "radius": 18,
+      "material": "medium"
+    }
+  ],
+  "gameSettings": {
+    "maxShotsPerTeam": 3,
+    "startingTeam": "red"
+  }
+}
